@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Digital Clock</title>
+</head>
+<body>
+
+<h1 id="time"></h1>
+<h2 id="greet"></h2>
+
+<script>
+function updateClock() {
+  let now = new Date();
+  let time = now.toLocaleTimeString();
+  document.getElementById("time").innerText = time;
+
+  let hour = now.getHours();
+  let greet = "";
+
+  if (hour < 12) {
+    greet = "Good Morning 🌅";
+  } else if (hour < 18) {
+    greet = "Good Afternoon ☀️";
+  } else {
+    greet = "Good Evening 🌙";
+  }
+
+  document.getElementById("greet").innerText = greet;
+}
+
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
